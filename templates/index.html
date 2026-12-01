@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrightPath Academy | Learn. Grow. Succeed.</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">BrightPath<span>.</span></div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#courses">Courses</a>
+            <a href="#about">About</a>
+            <a href="#contact" class="nav-btn">Enroll Now</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="tag">WELCOME TO BRIGHTPATH ACADEMY</p>
+
+            <h1>Your Future Starts<br>
+                <span>With the Right Learning.</span>
+            </h1>
+
+            <p class="description">
+                Learn from experienced mentors, develop your skills,
+                and take the next step towards your dream career.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#courses" class="primary-btn">Explore Courses →</a>
+                <a href="#contact" class="secondary-btn">Contact Us</a>
+            </div>
+
+            <div class="stats">
+                <div>
+                    <h2>Expert</h2>
+                    <p>Mentors</p>
+                </div>
+                <div>
+                    <h2>Practical</h2>
+                    <p>Learning</p>
+                </div>
+                <div>
+                    <h2>Career</h2>
+                    <p>Guidance</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="image-card">
+                <div class="book-icon">📚</div>
+                <h2>Learn Something New</h2>
+                <p>Build knowledge. Build confidence.</p>
+                <div class="progress">
+                    <div></div>
+                </div>
+                <small>Your learning journey begins here!</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="courses section" id="courses">
+        <div class="section-heading">
+            <p>WHAT WE OFFER</p>
+            <h2>Explore Our Courses</h2>
+            <span>Choose a learning path that matches your goals.</span>
+        </div>
+
+        <div class="course-grid">
+            <div class="course-card">
+                <div class="course-icon">💻</div>
+                <h3>Web Development</h3>
+                <p>Learn HTML, CSS, JavaScript and build modern websites.</p>
+                <span>Duration: 3 Months</span>
+                <h4>₹4,999</h4>
+                <button onclick="selectCourse('Web Development')">
+                    Enquire Now →
+                </button>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">🐍</div>
+                <h3>Python Programming</h3>
+                <p>Learn Python fundamentals, programming and projects.</p>
+                <span>Duration: 2 Months</span>
+                <h4>₹3,999</h4>
+                <button onclick="selectCourse('Python Programming')">
+                    Enquire Now →
+                </button>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">🤖</div>
+                <h3>Artificial Intelligence</h3>
+                <p>Explore AI concepts, machine learning and applications.</p>
+                <span>Duration: 3 Months</span>
+                <h4>₹5,999</h4>
+                <button onclick="selectCourse('Artificial Intelligence')">
+                    Enquire Now →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="about section" id="about">
+        <div class="about-box">
+            <p class="tag">ABOUT OUR ACADEMY</p>
+            <h2>Learning Today.<br><span>Leading Tomorrow.</span></h2>
+            <p>
+                BrightPath Academy is a fictional coaching institute
+                created to demonstrate a modern educational website.
+                Our demo focuses on practical learning, skill development,
+                and helping students explore new opportunities.
+            </p>
+            <a href="#contact" class="primary-btn">Start Learning →</a>
+        </div>
+    </section>
+
+    <section class="contact section" id="contact">
+        <div class="section-heading">
+            <p>GET STARTED</p>
+            <h2>Ready to Begin?</h2>
+            <span>Send us an enquiry about your preferred course.</span>
+        </div>
+
+        <form id="enquiryForm">
+            <input type="text" name="name" placeholder="Your full name" required>
+            <input type="email" name="email" placeholder="Your email address" required>
+            <input type="tel" name="phone" placeholder="Your phone number" required>
+
+            <select name="course" id="course" required>
+                <option value="">Select a course</option>
+                <option>Web Development</option>
+                <option>Python Programming</option>
+                <option>Artificial Intelligence</option>
+            </select>
+
+            <textarea name="message" placeholder="Your message (optional)"></textarea>
+
+            <button type="submit" class="primary-btn">Submit Enquiry →</button>
+
+            <p id="formMessage" role="status"></p>
+        </form>
+    </section>
+
+    <footer>
+        <h2>BrightPath<span>.</span></h2>
+        <p>Learn. Grow. Succeed.</p>
+        <small>© 2026 BrightPath Academy | Student Portfolio Demo</small>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

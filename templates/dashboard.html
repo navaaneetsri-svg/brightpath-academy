@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | BrightPath</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #f5f3ff;
+            font-family: Arial, sans-serif;
+            color: #24104f;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            margin: 25px 0;
+            box-shadow: 0 5px 20px #24104f0d;
+        }
+
+        .count {
+            font-size: 35px;
+            font-weight: bold;
+            color: #7138d8;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 14px;
+            border-bottom: 1px solid #eee;
+        }
+
+        th { color: #7138d8; }
+
+        a {
+            background: #7138d8;
+            color: white;
+            padding: 11px 17px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        input, select, button {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        button {
+            background: #7138d8;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .reset { background: #64748b; }
+        .export { background: #15803d; }
+
+        @media (max-width: 600px) {
+            body { padding: 15px; }
+            .filters { flex-direction: column; }
+            .filters input, .filters select, .filters button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <header>
+        <div>
+            <h1>BrightPath Dashboard</h1>
+            <p>Welcome, Admin!</p>
+        </div>
+
+        <a href="/logout">Logout</a>
+    </header>
+
+    <!-- Total enquiries -->
+    <div class="card">
+        <p>Total Student Enquiries</p>
+        <div class="count">{{ enquiries|length }}</div>
+    </div>
+
+    <!-- Student enquiries -->
+    <div class="card">
+
+        <h2>Student Enquiries</h2>
+
+        <!-- Search and course filter -->
+        <form method="GET" action="/dashboard" class="filters">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search name, email, phone..."
+                value="{{ search }}"
+            >
+
+            <select name="course">
+                <option value="">All Courses</option>
+
+                {% for item in courses %}
+                    <option value="{{ item.course }}"
+                    {% if selected_course == item.course %}
+                        selected
+                    {% endif %}>
+                        {{ item.course }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">Search / Filter</button>
+
+            <a href="/dashboard" class="reset">Reset</a>
+
+        </form>
+
+        <!-- CSV download -->
+        <a
+            href="{{ url_for('export_enquiries', search=search, course=selected_course) }}"
+            class="export"
+        >
+            Download CSV
+        </a>
+
+        <p>Showing {{ enquiries|length }} enquiries</p>
+
+        {% if enquiries %}
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Course</th>
+                        <th>Message</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in enquiries %}
+
+                    <tr>
+                        <td>{{ item.id }}</td>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.email }}</td>
+                        <td>{{ item.phone }}</td>
+                        <td>{{ item.course }}</td>
+                        <td>{{ item.message }}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+        {% else %}
+
+            <p>No matching enquiries found.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+</body>
+</html>

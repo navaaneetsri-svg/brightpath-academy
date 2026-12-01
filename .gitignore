@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+enquiries.db
+.env
+.DS_Store
